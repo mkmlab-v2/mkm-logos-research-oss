@@ -2,6 +2,7 @@
 /** Run monorepo combination fingerprint gate from no1kmedi package scripts. */
 
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,6 +16,16 @@ function resolvePython() {
     if (probe.status === 0) return cmd;
   }
   return "python3";
+}
+
+if (!existsSync(gateScript)) {
+  // OSS snapshots may omit the monorepo gate. Report the skip explicitly
+  // instead of failing every PR build on a missing file; when the script is
+  // restored, the gate runs again without further changes.
+  console.warn(
+    `[check-public-facing-copy-gate] skipped: gate script not present in this snapshot (${gateScript})`,
+  );
+  process.exit(0);
 }
 
 const python = resolvePython();

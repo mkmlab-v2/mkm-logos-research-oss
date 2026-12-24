@@ -285,7 +285,13 @@ def _school_conflict_resolution(
     ten_god_counts: dict[str, int],
     element_counts: dict[str, int],
 ) -> dict[str, Any]:
-    policy = json.loads(SCHOOL_RESOLVER_PATH.read_text(encoding="utf-8-sig"))
+    # OSS snapshot: data/ is gitignored, so the policy file may be absent.
+    # Every field below already has a default; fall back to those.
+    policy = (
+        json.loads(SCHOOL_RESOLVER_PATH.read_text(encoding="utf-8-sig"))
+        if SCHOOL_RESOLVER_PATH.exists()
+        else {}
+    )
     ws = policy.get("weights") or {}
     w_strength = float(ws.get("strength", 0.4))
     w_ten_god = float(ws.get("ten_god", 0.35))

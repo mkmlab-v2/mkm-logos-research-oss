@@ -70,7 +70,26 @@ function tokenizeForIndex(text) {
 }
 
 async function main() {
-  const raw = JSON.parse(await fs.readFile(inputPath, "utf8"));
+  let rawText;
+  try {
+    rawText = await fs.readFile(inputPath, "utf8");
+  } catch (err) {
+    // OSS snapshot: memory/ is gitignored, so the EPMC dump may be absent.
+    // Fall back to the committed sample fixture so smoke tests can run;
+    // a real dump at the default path always takes precedence.
+    if (err?.code !== "ENOENT" || process.argv.includes("--in")) throw err;
+    const fixturePath = path.join(
+      process.cwd(),
+      "scripts",
+      "fixtures",
+      "epmc_raw_sample.json",
+    );
+    process.stderr.write(
+      `WARN: ${inputPath} missing; using sample fixture ${fixturePath}\n`,
+    );
+    rawText = await fs.readFile(fixturePath, "utf8");
+  }
+  const raw = JSON.parse(rawText);
   const rows = Array.isArray(raw?.rows) ? raw.rows : [];
   const norm = rows.map(normalizeRow).filter((x) => x.title || x.snippet);
 
