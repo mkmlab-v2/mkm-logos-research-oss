@@ -104,7 +104,9 @@ export function runPatientCareBundleFromCdsChain(
     fs.writeFileSync(soapPath, `${JSON.stringify(req.soapJson, null, 2)}\n`, "utf-8");
   }
 
-  const py = process.env.MKM_PYTHON?.trim() || "py";
+  const py =
+    process.env.MKM_PYTHON?.trim() ||
+    (process.platform === "win32" ? "py" : "python3");
   const args = [
     chainScript,
     "--cds-envelope-json",
