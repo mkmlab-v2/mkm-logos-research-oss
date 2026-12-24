@@ -43,7 +43,9 @@ export function validateKmCdsPayloadWithPython(
     return { ok: false, error: `builder not found: ${scriptPath}`, method: "skipped" };
   }
 
-  const py = process.env.MKM_PYTHON?.trim() || "py";
+  const py =
+    process.env.MKM_PYTHON?.trim() ||
+    (process.platform === "win32" ? "py" : "python3");
   const child = spawnSync(py, [scriptPath, "--input-json", "-"], {
     cwd: root,
     input: JSON.stringify(payload),
