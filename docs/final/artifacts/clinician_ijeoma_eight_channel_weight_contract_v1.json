@@ -1,0 +1,76 @@
+{
+  "channels": [
+    {
+      "channel_id": "ch01_chart_intake",
+      "clinical_weight_max": 0,
+      "label_ko": "차트 입력",
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 1
+    },
+    {
+      "channel_id": "ch02_extract_chips",
+      "clinical_weight_max": 0,
+      "label_ko": "추출 칩",
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 1
+    },
+    {
+      "channel_id": "ch03_geumhwagyoyeok",
+      "clinical_weight_max": 0,
+      "label_ko": "금화교역",
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 2
+    },
+    {
+      "channel_id": "ch04_bomyung_jiju",
+      "clinical_weight_max": 0,
+      "label_ko": "보명지주",
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 2
+    },
+    {
+      "channel_id": "ch05_byeongjeung_yakri",
+      "clinical_weight_max": 0,
+      "label_ko": "병증약리",
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 2
+    },
+    {
+      "channel_id": "ch06_sasang_core",
+      "clinical_weight_max": 0,
+      "label_ko": "사상 핵심",
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 2
+    },
+    {
+      "channel_id": "ch07_taeyang_sparsity",
+      "clinical_weight_max": 0,
+      "label_ko": "태양 희소성",
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 3
+    },
+    {
+      "channel_id": "ch08_logos_non_gating",
+      "clinical_weight_max": 0,
+      "label_ko": "Logos 비게이팅",
+      "non_gating": true,
+      "role_ko": "OSS stub — 원본 SSOT 복원 전 가중치 없음",
+      "tier": 3
+    }
+  ],
+  "decision_authority": "human_only",
+  "note": "OSS snapshot stub. The original SSOT artifact was missing from this snapshot, so every clinical_weight_max is 0 until the original contract is restored. Do not use these placeholder weights for clinical decisions.",
+  "schema": "clinician_ijeoma_eight_channel_weight_contract_v1",
+  "send_gate": "HOLD",
+  "status": "oss_stub_missing_ssot",
+  "synthesis_order": [
+    "ch01_chart_intake",
+    "ch02_extract_chips",
+    "ch03_geumhwagyoyeok",
+    "ch04_bomyung_jiju",
+    "ch05_byeongjeung_yakri",
+    "ch06_sasang_core",
+    "ch07_taeyang_sparsity",
+    "ch08_logos_non_gating"
+  ]
+}
